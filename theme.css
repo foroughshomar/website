@@ -86,3 +86,17 @@ html[data-lang=peo] .fs-peo{font-family:"Noto Sans Old Persian",system-ui,sans-s
 .fs-acct{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(212,175,55,.6);color:#f3ead8;text-decoration:none;white-space:nowrap}
 .fs-acct:hover{border-color:#d4af37;color:#d4af37}
 @media (max-width:640px){.fs-acct span{display:none}.fs-acct{padding:0 6px}}
+
+/* Shorter footer on desktop (1024px and up): pages links in 2 columns, offices in a compact 2-column grid (1405-09-22) */
+@media (min-width: 1024px) {
+  footer > div.grid { grid-template-columns: minmax(0,0.95fr) minmax(0,1.7fr) minmax(0,2fr) !important; gap: 1rem 2rem !important; padding-block: 1.75rem !important; align-items: start; }
+  footer > div.grid > div:first-child { grid-column: auto !important; }
+  footer > div.grid > div:first-child > * + * { margin-top: .75rem !important; }
+  footer > div.grid > div:nth-child(2) { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 1rem; row-gap: .2rem; align-content: start; }
+  footer > div.grid > div:nth-child(2) > p { grid-column: 1 / -1; margin-bottom: .2rem; }
+  footer > div.grid > div:nth-child(2) > a { margin: 0 !important; line-height: 1.75; }
+  footer > div.grid > div:nth-child(3) { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 1.5rem; row-gap: .35rem; align-content: start; line-height: 1.6; }
+  footer > div.grid > div:nth-child(3) > p { margin: 0 !important; }
+  footer > div.grid > div:nth-child(3) > p:nth-child(-n+2) { grid-column: 1 / -1; }
+  footer > div:last-child { padding-block: .6rem !important; }
+}
