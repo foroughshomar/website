@@ -1,4 +1,4 @@
-/* فروغ‌شمار — خرید پر سیمرغ، پیگیری و ثبت شکایت (بدون درگاه پرداخت؛ فقط ثبت سفارش) */
+/* فروغ شمار — خرید پر سیمرغ، پیگیری و ثبت شکایت (بدون درگاه پرداخت؛ فقط ثبت سفارش) */
 (function () {
   'use strict';
   var API = 'https://panel.foroughshomar.ir/api/';
@@ -6,7 +6,7 @@
   var VAT = 10;
   var PKG = { p10: { f: 10, price: 209000 }, p30: { f: 30, price: 539000 }, p100: { f: 100, price: 1529000 } };
   var MAIL = 'info@foroughshomar.ir';
-  var SELLER = '<tr><th scope="row">فروشنده</th><td>نام ثبتی: فروغ‌شمار سیمرغ</td></tr><tr><th scope="row">نشانی فروشنده</th><td>تهران، شهرزیبا، میدان کودک، کوچه شاداب، بن‌بست لاله، پلاک ۱۴، واحد ۱، کد پستی: ۱۴۷۴۶۱۴۳۶۱</td></tr><tr><th scope="row">ایمیل فروشنده</th><td dir="ltr" style="text-align:right">' + MAIL + '</td></tr>';
+  var SELLER = '<tr><th scope="row">فروشنده</th><td>نام ثبتی: فروغ شمار سیمرغ</td></tr><tr><th scope="row">نشانی فروشنده</th><td>تهران، شهرزیبا، میدان کودک، کوچه شاداب، بن‌بست لاله، پلاک ۱۴، واحد ۱، کد پستی: ۱۴۷۴۶۱۴۳۶۱</td></tr><tr><th scope="row">ایمیل فروشنده</th><td dir="ltr" style="text-align:right">' + MAIL + '</td></tr>';
   function fa(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '٬').replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
   function inv(k) { var p = PKG[k]; if (!p) return null; var v = Math.round(p.price * VAT / 100); return { title: 'بسته‌ی ' + fa(p.f) + ' پر سیمرغ', f: p.f, price: p.price, vat: v, total: p.price + v }; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

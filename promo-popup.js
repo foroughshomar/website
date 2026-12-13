@@ -1,4 +1,4 @@
-/* فروغ‌شمار — پنجره‌ی خوش‌آمد جشن افتتاحیه. یک بار برای هر بازدیدکننده (هش IP در سرور + localStorage)، فقط تا پایان جشن (زمان پایان از سرور). */
+/* فروغ شمار — پنجره‌ی خوش‌آمد جشن افتتاحیه. یک بار برای هر بازدیدکننده (هش IP در سرور + localStorage)، فقط تا پایان جشن (زمان پایان از سرور). */
 (function () {
   'use strict';
   var API = 'https://panel.foroughshomar.ir/api/';
@@ -42,7 +42,7 @@
     back.innerHTML = '<div class="fsp" role="dialog" aria-modal="true" aria-labelledby="fsp-h" aria-describedby="fsp-d" lang="fa" dir="rtl">'
       + '<button type="button" class="fsp-x" aria-label="بستن">×</button>'
       + '<div class="ic" aria-hidden="true">🪶</div>'
-      + '<h2 id="fsp-h">جشن افتتاحیه‌ی فروغ‌شمار سیمرغ</h2>'
+      + '<h2 id="fsp-h">جشن افتتاحیه‌ی فروغ شمار سیمرغ</h2>'
       + '<p class="big" id="fsp-d">خوشحالیم که اینجایید! به مناسبت افتتاحیه، با ثبت‌نام <strong>' + fa(j.bonus) + ' پر سیمرغ</strong> هدیه بگیرید و پرسش‌های مالیاتی، بیمه‌ای و حسابداری‌تان را با خیال راحت از سیمرغ بپرسید.</p>'
       + '<div class="cd" role="timer" aria-live="off"><div><b class="cd-m">۰</b><span>دقیقه</span></div><div><b class="cd-h">۰</b><span>ساعت</span></div><div><b class="cd-d">۰</b><span>روز</span></div></div>'
       + '<p class="mut">تا پایان جشن' + (j.end_label ? ' (' + j.end_label + ')' : '') + '؛ برای هر ایمیل یک بار.</p>'

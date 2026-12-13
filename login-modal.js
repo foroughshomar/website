@@ -1,4 +1,4 @@
-/* فروغ‌شمار — ورود و ثبت‌نام (ایمیل + رمز عبور). پنجره‌ی بازشونده روی همه‌ی صفحه‌ها؛ همین فرم در صفحه‌ی /login/ هم هست.
+/* فروغ شمار — ورود و ثبت‌نام (ایمیل + رمز عبور). پنجره‌ی بازشونده روی همه‌ی صفحه‌ها؛ همین فرم در صفحه‌ی /login/ هم هست.
    کد ۵ رقمی ایمیلی فقط یک بار برای تأیید ایمیل هنگام ثبت‌نام، و برای «فراموشی رمز» به کار می‌رود. */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
       + (hint ? '<div class="meter" aria-hidden="true"><i></i></div><p class="mut" id="' + id + '-h" aria-live="polite">دست‌کم ۸ نویسه؛ ترکیب حروف، عدد و نشانه رمز را محکم‌تر می‌کند.</p>' : '');
   };
   var HTML = '<button type="button" class="fsm-x" aria-label="بستن">×</button>'
-    + '<h2 id="fsm-h">به فروغ‌شمار سیمرغ خوش آمدید</h2>'
+    + '<h2 id="fsm-h">به فروغ شمار سیمرغ خوش آمدید</h2>'
     + '<div class="fsm-tabs" role="tablist" aria-label="ورود یا ثبت‌نام"><button type="button" role="tab" id="fsm-t-login" aria-controls="fsm-panel" aria-selected="true">ورود</button><button type="button" role="tab" id="fsm-t-signup" aria-controls="fsm-panel" aria-selected="false" tabindex="-1">ثبت‌نام</button></div>'
     + '<div id="fsm-panel" role="tabpanel" aria-labelledby="fsm-t-login">'
     + '<div id="fsm-unav" class="fsm-err" role="alert" hidden></div>'
@@ -55,7 +55,7 @@
     + '<div class="row2"><div><label for="fsm-first">نام</label><input id="fsm-first" name="first_name" type="text" autocomplete="given-name" maxlength="60"></div><div><label for="fsm-last">نام خانوادگی</label><input id="fsm-last" name="last_name" type="text" autocomplete="family-name" maxlength="60"></div></div>'
     + '<label for="fsm-se">ایمیل</label><input id="fsm-se" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="120" placeholder="name@gmail.com" required aria-describedby="fsm-se-h"><p class="mut" id="fsm-se-h">یک کد کوتاه برای تأیید ایمیل به همین نشانی می‌فرستیم. ایمیلتان پیش ما می‌ماند و جایی نمایش داده نمی‌شود.</p>'
     + PWF('fsm-sp', 'password', 'رمز عبور', 'new-password', true)
-    + '<label class="chk"><input type="checkbox" name="accept_terms"><span><a href="/terms/" target="_blank">قوانین</a> و <a href="/privacy/" target="_blank">حریم خصوصی</a> فروغ‌شمار سیمرغ را خواندم و می‌پذیرم.</span></label>'
+    + '<label class="chk"><input type="checkbox" name="accept_terms"><span><a href="/terms/" target="_blank">قوانین</a> و <a href="/privacy/" target="_blank">حریم خصوصی</a> فروغ شمار سیمرغ را خواندم و می‌پذیرم.</span></label>'
     + '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)">'
     + '<button type="submit" class="fsm-btn">ارسال کد تأیید ایمیل</button>'
     + '<p class="fsm-sw">حساب دارید؟ <button type="button" class="fsm-link" data-go="login">از اینجا وارد شوید ←</button></p></form>'
@@ -71,7 +71,7 @@
     + '<button type="submit" class="fsm-btn">ارسال کد بازیابی</button>'
     + '<p class="fsm-sw"><button type="button" class="fsm-link" data-go="login">بازگشت به ورود</button></p></form>'
     // forgot 2
-    + '<form id="fsm-reset" novalidate hidden><div class="fsm-ok" role="status">اگر این ایمیل در فروغ‌شمار حساب داشته باشد، یک کد ۵ رقمی به <b dir="ltr" class="fsm-to"></b> فرستادیم. کد تا <span class="fsm-exp">۳۰:۰۰</span> معتبر است؛ پوشه‌ی هرزنامه را هم ببینید.</div>'
+    + '<form id="fsm-reset" novalidate hidden><div class="fsm-ok" role="status">اگر این ایمیل در فروغ شمار حساب داشته باشد، یک کد ۵ رقمی به <b dir="ltr" class="fsm-to"></b> فرستادیم. کد تا <span class="fsm-exp">۳۰:۰۰</span> معتبر است؛ پوشه‌ی هرزنامه را هم ببینید.</div>'
     + '<label for="fsm-rc">کد بازیابی</label><input id="fsm-rc" name="code" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="5">'
     + PWF('fsm-rp', 'password', 'رمز تازه', 'new-password', true)
     + '<p class="mut">با ذخیره‌ی رمز تازه، برای امنیت بیشتر، ورودهای دیگر حسابتان بسته می‌شود.</p>'
@@ -234,7 +234,7 @@
   function done(j, bonus, msg) {
     try { localStorage.setItem('fs-member', '1'); } catch (e) {}
     var name = j.member ? (j.member.first_name || '') : '';
-    var t = msg || (bonus ? (name + ' عزیز، به خانواده‌ی فروغ‌شمار خوش آمدید! ' + fa(bonus) + ' پر سیمرغ هدیه در حسابتان نشست.') : ((name ? name + ' عزیز، ' : '') + 'خوش برگشتید!'));
+    var t = msg || (bonus ? (name + ' عزیز، به خانواده‌ی فروغ شمار خوش آمدید! ' + fa(bonus) + ' پر سیمرغ هدیه در حسابتان نشست.') : ((name ? name + ' عزیز، ' : '') + 'خوش برگشتید!'));
     if (inline) { try { sessionStorage.setItem('fs-toast', t); } catch (e) {} var n = new URLSearchParams(location.search).get('next') || ''; location.replace(/^\/[A-Za-z0-9\-\/]*$/.test(n) && n.indexOf('//') < 0 ? n : '/account/'); return; }
     [].forEach.call(document.querySelectorAll('.fs-acct'), function (a) { a.href = '/account/'; a.title = 'حساب من'; a.setAttribute('aria-label', 'حساب من'); var s = a.querySelector('span'); if (s) s.textContent = 'حساب من'; });
     close(); toast(t);

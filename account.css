@@ -1,4 +1,4 @@
-/* فروغ‌شمار — ورود / ثبت‌نام و «حساب من» (روی shop.css سوار است) */
+/* فروغ شمار — ورود / ثبت‌نام و «حساب من» (روی shop.css سوار است) */
 .fs-acct-page{direction:rtl;text-align:right}
 .fs-steps{display:flex;gap:.5rem;margin:0 0 1rem;padding:0;list-style:none;font-size:.88rem;color:var(--color-muted)}
 .fs-steps li{flex:1;border-top:3px solid var(--color-line);padding-top:.35rem}

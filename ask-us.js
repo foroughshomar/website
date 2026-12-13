@@ -5,9 +5,9 @@
   var APP = 'https://app.foroughshomar.ir/';
   var d = document.documentElement, lang = d.getAttribute('data-lang') || 'fa', rtl = lang === 'fa' || lang === 'ar';
   var T = lang === 'fa' ? {
-      k: 'تازه · پرسش و پاسخ فروغ‌شمار', t: 'سؤالت را بپرس، پاسخ سیمرغ را بگیر',
+      k: 'تازه · پرسش و پاسخ فروغ شمار', t: 'سؤالت را بپرس، پاسخ سیمرغ را بگیر',
       p: 'پرسش و پاسخ مالیات، حسابداری، بیمه و حقوق و دستمزد حالا خانه‌ی تازه‌ای دارد. سؤالت را آنجا بپرس، پرسش‌های دیگران را ببین و با «پر سیمرغ» پاسخ دقیق و مستند سیمرغ را بگیر.',
-      b: 'ورود به پرسش و پاسخ', link: 'سؤالی دارید؟ در پرسش و پاسخ فروغ‌شمار بپرسید'
+      b: 'ورود به پرسش و پاسخ', link: 'سؤالی دارید؟ در پرسش و پاسخ فروغ شمار بپرسید'
     } : {
       k: 'New · ForoughShomar Q&A', t: 'Ask your question, get Simorgh\u2019s answer',
       p: 'Tax, accounting, insurance and payroll questions now have their own home. Ask there, browse other questions, and use a Simorgh feather for a sourced answer.',

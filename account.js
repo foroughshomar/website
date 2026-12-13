@@ -1,4 +1,4 @@
-/* فروغ‌شمار — ورود و ثبت‌نام با ایمیل و کد تأیید ایمیلی، و «حساب من» */
+/* فروغ شمار — ورود و ثبت‌نام با ایمیل و کد تأیید ایمیلی، و «حساب من» */
 (function () {
   'use strict';
   var API = 'https://panel.foroughshomar.ir/api/';
@@ -132,7 +132,7 @@
       var btn = $('button[type=submit]', df); busy(btn, true, 'در حال حذف…');
       call('account.php', { action: 'delete_confirm', password: df.password.value }).then(function (j) {
         busy(btn, false); if (!j.ok) return showErr(df, j);
-        flag(false); root.innerHTML = '<div class="fs-ok" role="status"><h2 style="margin-top:0">حسابتان حذف شد</h2><p>از همراهی‌تان صمیمانه سپاسگزاریم. ایمیل و مشخصات حسابتان پاک شد؛ فقط سوابق مالی سفارش‌ها، با نام خریدار و به مدتی که قانون مالیات لازم می‌داند، نگه داشته می‌شود. <a href="/privacy/#account">جزئیات در حریم خصوصی</a></p><p>هر وقت خواستید، درِ فروغ‌شمار به رویتان باز است. <a href="/">بازگشت به صفحه‌ی اصلی</a></p></div>';
+        flag(false); root.innerHTML = '<div class="fs-ok" role="status"><h2 style="margin-top:0">حسابتان حذف شد</h2><p>از همراهی‌تان صمیمانه سپاسگزاریم. ایمیل و مشخصات حسابتان پاک شد؛ فقط سوابق مالی سفارش‌ها، با نام خریدار و به مدتی که قانون مالیات لازم می‌داند، نگه داشته می‌شود. <a href="/privacy/#account">جزئیات در حریم خصوصی</a></p><p>هر وقت خواستید، درِ فروغ شمار به رویتان باز است. <a href="/">بازگشت به صفحه‌ی اصلی</a></p></div>';
       }).catch(function () { busy(btn, false); showErr(df, { error: DOWN }); });
     });
   }
