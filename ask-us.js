@@ -47,7 +47,8 @@
     links();
     var p = location.pathname;
     if (/^\/faq\/?$/.test(p)) put('ask');
-    else if (/^\/(?:(?:en|ar|elv)\/?)?$/.test(p) || p === '/index.html') put('fs-app-promo');
+    // home-page promo replaced by the hub banner v5 (hub-banner.js), 15 Dec 2026
+    // else if (...) put('fs-app-promo');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   setTimeout(go, 1500);

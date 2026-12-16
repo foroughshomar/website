@@ -1,0 +1,43 @@
+/* Hub banner v5 (approved by Hamed 15 Dec 2026). Scoped to .combo */
+.combo{--navy:#0b1f3a;--gold:#d4af37;--gold-soft:#e8c96a;--cream:#f3ead8;
+ font-family:Vazirmatn,"Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.9;text-decoration:none;box-sizing:border-box}
+.combo *,.combo *::before,.combo *::after{box-sizing:border-box}
+.combo{position:relative;display:block;overflow:hidden;color:var(--cream);
+ background:radial-gradient(ellipse at 50% 45%,rgba(19,40,69,.9),transparent 60%),linear-gradient(100deg,#071526 0%,#0b1f3a 50%,#071526 100%);border-bottom:1px solid rgba(212,175,55,.45)}
+.combo .bgart{position:absolute;top:0;height:100%;width:46%;pointer-events:none}
+.combo .bgart.L{width:50%}
+.combo .bgart.L{left:0}
+.combo .bgart.R{right:0}
+.combo .shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 80% at 50% 50%,rgba(7,21,38,.78),rgba(7,21,38,.35) 60%,transparent 100%)}
+.combo .in{position:relative;z-index:2;max-width:1230px;margin:0 auto;min-height:340px;padding:30px 40px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.combo .k{display:inline-block;font-size:13px;color:var(--gold);border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:1px 14px}
+.combo h2{font-family:Vazirmatn,"Noto Naskh Arabic",Tahoma,sans-serif;text-wrap:wrap;margin:6px 0 0;font-size:46px;line-height:1.5;color:#fff;font-weight:500}
+.combo h2 em{font-style:normal;color:var(--gold-soft)}
+.combo .logos{display:flex;justify-content:center;align-items:flex-start;gap:26px;margin:10px 0 18px}
+.combo .lg{display:flex;flex-direction:column;align-items:center;gap:4px;width:200px}
+.combo .ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(212,175,55,.65);box-shadow:0 0 0 7px rgba(212,175,55,.07),0 0 28px rgba(212,175,55,.18)}
+.combo .lg img{width:92px;height:92px;border-radius:50%;object-fit:cover}
+.combo .sim .ring{background:#0b1f3a}
+.combo .for .ring{background:radial-gradient(circle,#fbf5e6,#efe2c6)}
+.combo .lg b{font-weight:500;font-size:19px;color:#fff;line-height:1.6}
+.combo .lg small{font-size:12.5px;color:#cfc2a4;line-height:1.6}
+.combo .plus{font-size:30px;color:var(--gold);opacity:.9;margin-top:32px}
+.combo .cta{display:inline-flex;align-items:center;gap:8px;padding:11px 34px;border-radius:999px;background:linear-gradient(135deg,#e8c96a,#d4af37);color:var(--navy);font-weight:500;font-size:17px;box-shadow:0 6px 22px rgba(212,175,55,.3)}
+.px{will-change:transform}
+@media (max-width:700px){
+.combo .in{min-height:0;padding:22px 14px 26px}
+.combo h2{font-size:32px}
+.combo .logos{gap:8px;margin:8px 0 16px}
+.combo .lg{width:135px}
+.combo .ring{width:84px;height:84px}
+.combo .lg img{width:74px;height:74px}
+.combo .lg b{font-size:16px}
+.combo .lg small{font-size:11px}
+.combo .plus{font-size:22px;margin-top:26px}
+.combo .cta{font-size:15.5px;padding:10px 26px}
+.combo .bgart{width:40%;opacity:.55}
+.combo .bgart.L{width:62%;opacity:.85;height:46%;top:auto;bottom:0}
+.combo .shade{background:radial-gradient(ellipse 80% 70% at 50% 55%,rgba(7,21,38,.8),rgba(7,21,38,.45) 65%,transparent 100%)}
+}
+.combo .px{transition:none}
+@media (prefers-reduced-motion: reduce){.combo .px{transform:none!important}}
