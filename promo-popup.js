@@ -1,7 +1,7 @@
 /* فروغ شمار — پنجره‌ی خوش‌آمد جشن افتتاحیه. یک بار برای هر بازدیدکننده (هش IP در سرور + localStorage)، فقط تا پایان جشن (زمان پایان از سرور). */
 (function () {
   'use strict';
-  var API = 'https://panel.foroughshomar.ir/api/';
+  var API = 'https://foroughshomar.ir/site-api/';
   try { if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (/[?&]acctapi=local/.test(location.search) || sessionStorage.getItem('fs-acctapi'))) { sessionStorage.setItem('fs-acctapi', '1'); API = location.origin + '/api/'; } } catch (e) {}
   var KEY = 'fs-promo-seen-v1';
   try { if (localStorage.getItem(KEY) || localStorage.getItem('fs-member') === '1') return; } catch (e) { return; }
