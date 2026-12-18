@@ -41,3 +41,14 @@
 }
 .combo .px{transition:none}
 @media (prefers-reduced-motion: reduce){.combo .px{transform:none!important}}
+/* v6 (18 Dec 2026, Hamed): banner now sits inside <main>, right after the company hero.
+   Keep its title in Vazirmatn (theme.css gives Persian main headings the Nastaliq font). */
+html body main a#combo.combo h2{font-family:Vazirmatn,"Noto Naskh Arabic",Tahoma,sans-serif!important;line-height:1.5!important;font-weight:500!important;padding-block:0}
+/* v6: homepage company hero box shorter, to match the software banner height (desktop) */
+@media (min-width:768px){
+.fs-home-hero>div.relative.grid{padding-top:20px!important;padding-bottom:20px!important}
+}
+/* v6: mobile — moderately shorter company hero, content stays comfortably spaced */
+@media (max-width:767px){
+.fs-home-hero>div.relative.grid{padding-top:36px!important;padding-bottom:40px!important;gap:24px!important}
+}
