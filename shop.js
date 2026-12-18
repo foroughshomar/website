@@ -1,7 +1,7 @@
 /* فروغ شمار — خرید پر سیمرغ، پیگیری و ثبت شکایت (بدون درگاه پرداخت؛ فقط ثبت سفارش) */
 (function () {
   'use strict';
-  var API = 'https://panel.foroughshomar.ir/api/';
+  var API = 'https://foroughshomar.ir/site-api/';
   try { if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (/[?&]acctapi=local/.test(location.search) || sessionStorage.getItem('fs-acctapi'))) API = location.origin + '/api/'; } catch (e) {}
   var VAT = 10;
   var PKG = { p10: { f: 10, price: 209000 }, p30: { f: 30, price: 539000 }, p100: { f: 100, price: 1529000 } };

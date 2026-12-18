@@ -1,6 +1,6 @@
 // Calendar reminders popup: asks for email (+ optional name), posts to the panel. Double opt-in happens on the panel.
 (function () {
-  var API = 'https://panel.foroughshomar.ir/api/subscribe.php', KEY = 'fs-cal-popup';
+  var API = 'https://foroughshomar.ir/site-api/subscribe.php', KEY = 'fs-cal-popup';
   var d = document.documentElement, lang = d.getAttribute('data-lang') || 'fa';
   try { var st = JSON.parse(localStorage.getItem(KEY) || 'null'); if (st && (st.done || Date.now() - st.t < 14 * 864e5)) return; } catch (e) {}
   var T = {

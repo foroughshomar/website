@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.FSLogin) return;
-  var API = 'https://panel.foroughshomar.ir/api/';
+  var API = 'https://foroughshomar.ir/site-api/';
   try { if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (/[?&]acctapi=local/.test(location.search) || sessionStorage.getItem('fs-acctapi'))) { sessionStorage.setItem('fs-acctapi', '1'); API = location.origin + '/api/'; } } catch (e) {}
   var DOWN = 'ارتباط با سامانه برقرار نشد. اینترنتتان را یک نگاه بیندازید و دوباره امتحان کنید.';
   var UNAV = 'ورود همین حالا در دسترس نیست؛ کمی بعد دوباره سر بزنید. تا آن موقع «از ما بپرسید» در خدمت شماست.';

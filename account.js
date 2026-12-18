@@ -1,7 +1,7 @@
 /* فروغ شمار — ورود و ثبت‌نام با ایمیل و کد تأیید ایمیلی، و «حساب من» */
 (function () {
   'use strict';
-  var API = 'https://panel.foroughshomar.ir/api/';
+  var API = 'https://foroughshomar.ir/site-api/';
   try { if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (/[?&]acctapi=local/.test(location.search) || sessionStorage.getItem('fs-acctapi'))) { sessionStorage.setItem('fs-acctapi', '1'); API = location.origin + '/api/'; } } catch (e) {}
   var UNAV = 'ورود همین حالا در دسترس نیست؛ لطفاً کمی بعد دوباره سر بزنید.';
   var DOWN = 'ارتباط با سامانه برقرار نشد. اینترنتتان را یک نگاه بیندازید و دوباره امتحان کنید.';
