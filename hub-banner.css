@@ -40,6 +40,7 @@
 .combo .shade{background:radial-gradient(ellipse 80% 70% at 50% 55%,rgba(7,21,38,.8),rgba(7,21,38,.45) 65%,transparent 100%)}
 }
 .combo .px{transition:none}
+/* Feather and concentric arcs never animate. Reduced motion also freezes the pointer drift. */
 @media (prefers-reduced-motion: reduce){.combo .px{transform:none!important}}
 /* v6 (18 Dec 2026, Hamed): banner now sits inside <main>, right after the company hero.
    Keep its title in Vazirmatn (theme.css gives Persian main headings the Nastaliq font). */
