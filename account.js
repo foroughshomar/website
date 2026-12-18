@@ -59,7 +59,7 @@
       var os = j.orders || [];
       $('#fs-a-orders').innerHTML = os.length ? '<div class="fs-tbl-wrap"><table class="fs-tbl"><thead><tr><th>شماره پیگیری</th><th>بسته</th><th>مبلغ (با مالیات)</th><th>وضعیت</th><th>تاریخ</th></tr></thead><tbody>' + os.map(function (o) {
         return '<tr><td><b dir="ltr">' + esc(o.tracking) + '</b></td><td>' + esc(o.title) + '</td><td class="n">' + fa(o.total) + ' تومان<div class="muted">مالیات: ' + fa(o.vat) + '</div></td><td><span class="fs-pill">' + esc(o.status_fa) + '</span></td><td class="n">' + esc(o.created) + '</td></tr>';
-      }).join('') + '</tbody></table></div><p class="muted">مشکلی با سفارشی دارید؟ <a href="/complaints/">ثبت شکایت یا درخواست</a> (شماره پیگیری سفارش را بنویسید).</p>' : '<p class="muted">هنوز سفارشی ثبت نکرده‌اید. هر وقت خواستید، <a href="/shop/">پر سیمرغ</a> در دسترس است.</p>';
+      }).join('') + '</tbody></table></div><p class="muted">مشکلی با سفارشی دارید؟ <a href="/complaints/">ثبت شکایت یا درخواست</a> (شماره پیگیری سفارش را بنویسید).</p>' : '<p class="muted">هنوز سفارشی ثبت نکرده‌اید. هر وقت خواستید، <a href="https://join.foroughshomar.ir/wallet/buy">پر سیمرغ</a> در دسترس است.</p>';
       var qs = j.questions || [];
       $('#fs-a-qs').innerHTML = qs.length ? '<ul class="fs-list">' + qs.map(function (q) {
         return '<li class="fs-qa"><details><summary>' + esc(q.question) + '</summary><div class="a">' + esc(q.answer) + '</div></details><div class="muted" style="font-size:.85rem">' + esc(q.created) + '</div></li>';

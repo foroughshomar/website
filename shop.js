@@ -52,7 +52,7 @@
     $$('input[name=package]', form).forEach(function (x) { x.addEventListener('change', draw); }); draw();
     // member: order goes to the account (feathers, pre-invoice in «حساب من»); e-mail becomes optional
     var MEM = null, bar = document.createElement('div'); bar.className = 'fs-note'; bar.id = 'fs-shop-member';
-    bar.innerHTML = '<p style="margin:0">اگر <a href="/login/?next=/shop/">وارد شوید یا عضو شوید</a>، پرها یک‌راست در حسابتان می‌نشیند و سفارش‌ها را در «حساب من» کنار هم دارید؛ عضوهای تازه هم پر سیمرغ هدیه می‌گیرند. بدون ورود هم، با ایمیل، به‌راحتی می‌توانید سفارش بدهید.</p>';
+    bar.innerHTML = '<p style="margin:0">اگر <a href="/login/?next=/account/">وارد شوید یا عضو شوید</a>، پرها یک‌راست در حسابتان می‌نشیند و سفارش‌ها را در «حساب من» کنار هم دارید؛ عضوهای تازه هم پر سیمرغ هدیه می‌گیرند. بدون ورود هم، با ایمیل، به‌راحتی می‌توانید سفارش بدهید.</p>';
     form.parentNode.insertBefore(bar, form);
     function loadMem() {
     var mflag = false; try { mflag = localStorage.getItem('fs-member') === '1'; } catch (e) {}

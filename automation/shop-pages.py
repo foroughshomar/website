@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# سازنده‌ی صفحه‌های ایستای /shop/ ، /refund/ و /complaints/ از روی article-template.html
+# سازنده‌ی صفحه‌های ایستای /refund/ ، /complaints/ ، /privacy/ و /terms/ از روی article-template.html
+# خرید پر سیمرغ دیگر صفحه‌ی ایستا ندارد؛ پیوندهای خرید به https://join.foroughshomar.ir/wallet/buy می‌روند.
 # اجرا: python3 automation/shop-pages.py  (از ریشه‌ی مخزن)
 import re, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,15 +34,6 @@ def page(url, seotitle, title, desc, body, og=None):
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(s)
     print('wrote', url)
 
-PK = [('p10', 10, 209000, ''), ('p30', 30, 539000, ''), ('p100', 100, 1529000, 'به‌صرفه‌ترین')]
-cards = ''
-for k, f, p, badge in PK:
-    vat = round(p * 0.10)
-    cards += (f'<label class="fs-pkg"><input type="radio" name="package" value="{k}"{" checked" if k == "p30" else ""}/>'
-              + (f'<span class="b">{badge}</span>' if badge else '')
-              + f'<span class="t">بسته‌ی {fa(f)} پر</span><span class="f">{fa(f)} پر</span>'
-              + f'<span class="p">{fa(p)} تومان</span><span class="u">هر پر {fa(round(p / f))} تومان · با مالیات {fa(p + vat)} تومان</span></label>')
-
 TRACK = '''<section aria-labelledby="trk-h" class="fs-card"><h2 id="trk-h" style="margin-top:0">پیگیری سفارش، شکایت و موجودی پر</h2>
 <p class="muted">شماره پیگیری (P… برای سفارش، S… برای شکایت) و همان ایمیلی را که هنگام ثبت نوشتید وارد کنید.</p>
 <form id="fs-track-form" class="fs-form" novalidate>
@@ -53,31 +45,8 @@ SELLER = f'''<h2>فروشنده و ارائه‌دهنده‌ی خدمت</h2><ul
 <li>نام ثبتی: فروغ شمار سیمرغ — خدمات حسابداری، مالیاتی و بیمه</li><li>نشانی دفتر تهران: تهران — شهرزیبا</li><li>نشانی اینترنتی: <a href="https://foroughshomar.ir/">foroughshomar.ir</a></li>
 <li>ایمیل: <a href="mailto:{MAIL}">{MAIL}</a></li><li>دفاتر دیگر: اردبیل (پیرعبدالملک)، مشهد (وکیل‌آباد) — جلسه‌ی حضوری با هماهنگی قبلی؛ <a href="/contact/">صفحه‌ی تماس</a></li></ul>'''
 
-shop_body = f'''<div class="fs-note" role="note"><p><strong>پرداخت آنلاین به‌زودی فعال می‌شود.</strong> درگاه پرداخت پس از دریافت نماد اعتماد الکترونیکی (اینماد) راه می‌افتد. تا آن زمان می‌توانید سفارش خود را ثبت کنید و شماره پیگیری بگیرید؛ <strong>هیچ مبلغی گرفته نمی‌شود.</strong> فعلاً پرسیدن سؤال در «<a href="/faq/#ask">از ما بپرسید</a>» رایگان است.</p></div>
-<h2>«پر سیمرغ» چیست؟</h2>
-<p>پر سیمرغ اعتبار پرسش در بخش «از ما بپرسید» است. سیمرغ، دستیار هوشمند فروغ شمار، به پرسش‌های مالیاتی، بیمه‌ای و حسابداری شما با تکیه بر منابع پاسخ می‌دهد. <strong>هر سؤالی که پاسخ بگیرد، ۱ پر مصرف می‌کند.</strong> اگر به‌خاطر خطای سامانه پاسخی ساخته نشود، پری کم نمی‌شود. پرها تاریخ انقضا ندارند و به ایمیل شما تعلق می‌گیرند.</p>
-<p class="muted">پاسخ سیمرغ راهنمایی عمومی است و جای مشاوره‌ی رسمی پرونده‌ی شما را نمی‌گیرد. برای بررسی پرونده، <a href="/contact/">مشاوره رزرو کنید</a>.</p>
-<form id="fs-shop-form" class="fs-form" novalidate>
-<fieldset class="fs-field"><legend class="fl" style="font-size:1.35rem;font-weight:600;margin:1.2rem 0 .3rem">۱. بسته را انتخاب کنید</legend><p class="muted">قیمت‌ها بدون مالیات بر ارزش افزوده است؛ ۱۰٪ مالیات در پیش‌فاکتور اضافه می‌شود.</p><div class="fs-pkgs">{cards}</div></fieldset>
-<h2 style="margin-top:.6rem">۲. پیش‌فاکتور</h2><div id="fs-inv" aria-live="polite"><noscript><p>برای دیدن پیش‌فاکتور، جاوااسکریپت مرورگر را روشن کنید.</p></noscript></div>
-<p class="muted">تحویل خدمت: بلافاصله پس از پرداخت، پرها به ایمیل شما افزوده می‌شود.</p>
-<h2 style="margin-top:.6rem">۳. مشخصات خریدار</h2>
-<div class="fs-field"><label class="fl" for="s-name">نام و نام خانوادگی</label><input id="s-name" name="full_name" type="text" autocomplete="name" maxlength="80"/></div>
-<div class="fs-field"><label class="fl" for="s-mail">ایمیل</label><input id="s-mail" name="email" type="email" autocomplete="email" dir="ltr" maxlength="120" placeholder="name@gmail.com" aria-describedby="s-mail-h"/><p id="s-mail-h" class="muted">پرها به این ایمیل تعلق می‌گیرد و پیش‌فاکتور به آن فرستاده می‌شود.</p></div>
-<div class="fs-hp" aria-hidden="true"><label for="s-web">وب‌سایت</label><input id="s-web" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
-<div class="fs-field"><label class="fs-check"><input type="checkbox" name="consent_terms"/><span><a href="/refund/" target="_blank">قوانین خرید و بازگشت وجه</a> را خوانده‌ام و می‌پذیرم.</span></label></div>
-<div class="fs-field"><label class="fs-check"><input type="checkbox" name="consent_start"/><span>می‌دانم با ارسال اولین سؤال، خدمت شروع می‌شود و سؤال جواب‌داده‌شده قابل برگشت نیست.</span></label></div>
-<div><button type="submit" class="fs-btn">ثبت سفارش</button></div>
-<p class="muted">با ثبت سفارش، فقط پیش‌فاکتور و شماره پیگیری صادر می‌شود و وضعیت آن «در انتظار درگاه پرداخت» است.</p>
-</form><div id="fs-shop-done" aria-live="polite"></div>
-{TRACK}
-<p>پرسش یا مشکلی دارید؟ <a href="/complaints/">ثبت شکایت یا درخواست</a> · <a href="/refund/">قوانین خرید و بازگشت وجه</a></p>'''
-
-page('/shop/', 'خرید پر سیمرغ | فروغ شمار سیمرغ', 'خرید پر سیمرغ',
-     'بسته‌های پر سیمرغ برای پرسش از دستیار هوشمند فروغ شمار؛ هر سؤال پاسخ‌داده‌شده ۱ پر. پیش‌فاکتور با ۱۰٪ مالیات بر ارزش افزوده.', shop_body)
-
 refund_body = f'''<p class="muted">آخرین به‌روزرسانی: {UPDATED}</p>
-<p>این قوانین برای خرید «پر سیمرغ» (اعتبار پرسش از دستیار هوشمند فروغ شمار در بخش «از ما بپرسید») است. پیش از خرید آن را بخوانید؛ در صفحه‌ی <a href="/shop/">خرید پر سیمرغ</a> باید پذیرش آن را تأیید کنید.</p>
+<p>این قوانین برای خرید «پر سیمرغ» (اعتبار پرسش از دستیار هوشمند فروغ شمار در بخش «از ما بپرسید») است. پیش از خرید آن را بخوانید؛ در صفحه‌ی <a href="https://join.foroughshomar.ir/wallet/buy">خرید پر سیمرغ</a> باید پذیرش آن را تأیید کنید.</p>
 <h2>خدمت چیست و چگونه تحویل می‌شود؟</h2>
 <ul class="list-disc space-y-1 pr-6"><li>هر سؤالی که سیمرغ به آن پاسخ دهد، ۱ پر مصرف می‌کند.</li>
 <li>بسته‌ها: ۱۰ پر {fa(209000)} تومان، ۳۰ پر {fa(539000)} تومان، ۱۰۰ پر {fa(1529000)} تومان. این قیمت‌ها بدون مالیات است و ۱۰٪ مالیات بر ارزش افزوده در پیش‌فاکتور اضافه می‌شود.</li>
@@ -102,7 +71,7 @@ refund_body = f'''<p class="muted">آخرین به‌روزرسانی: {UPDATED}
 <li>ماده‌ی ۳۸ همان قانون: در خدمات، این مهلت از روز انعقاد قرارداد و پس از ارائه‌ی اطلاعات لازم شروع می‌شود و در صورت انصراف، مبلغ باید بی‌درنگ برگردانده شود.</li>
 <li>بند «الف» ماده‌ی ۱ آیین‌نامه‌ی اجرایی مواد ۳۸ و ۴۲: حق انصراف برای خدمتی که با رضایت مصرف‌کننده پیش از پایان ۷ روز شروع شده، وجود ندارد. به همین دلیل پر سؤال‌های پاسخ‌داده‌شده برنمی‌گردد، اما پرهای مصرف‌نشده برمی‌گردد.</li></ul>
 {SELLER}
-<p><a href="/shop/">خرید پر سیمرغ</a> · <a href="/complaints/">ثبت شکایت</a> · <a href="/terms/">شرایط استفاده</a> · <a href="/privacy/">حریم خصوصی</a></p>'''
+<p><a href="https://join.foroughshomar.ir/wallet/buy">خرید پر سیمرغ</a> · <a href="/complaints/">ثبت شکایت</a> · <a href="/terms/">شرایط استفاده</a> · <a href="/privacy/">حریم خصوصی</a></p>'''
 
 page('/refund/', 'قوانین خرید و بازگشت وجه | فروغ شمار سیمرغ', 'قوانین خرید و بازگشت وجه',
      'شرایط خرید «پر سیمرغ»، انصراف ۷ روزه، بازگشت پرهای مصرف‌نشده و روش درخواست بازگشت وجه در فروغ شمار سیمرغ.', refund_body)
@@ -120,7 +89,7 @@ complaint_body = f'''<p>اگر از خرید، بازگشت وجه، پاسخ س
 <div class="fs-hp" aria-hidden="true"><label for="c-web">وب‌سایت</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
 <div><button type="submit" class="fs-btn">ثبت شکایت</button></div></form><div id="fs-complaint-done" aria-live="polite"></div>
 {TRACK}
-<p><a href="/refund/">قوانین خرید و بازگشت وجه</a> · <a href="/shop/">خرید پر سیمرغ</a> · <a href="/contact/">تماس</a></p>'''
+<p><a href="/refund/">قوانین خرید و بازگشت وجه</a> · <a href="https://join.foroughshomar.ir/wallet/buy">خرید پر سیمرغ</a> · <a href="/contact/">تماس</a></p>'''
 
 page('/complaints/', 'ثبت شکایت و پیگیری | فروغ شمار سیمرغ', 'ثبت شکایت',
      'ثبت شکایت یا درخواست بازگشت وجه با شماره پیگیری و پاسخ حداکثر تا ۴۸ ساعت؛ پیگیری سفارش و موجودی پر سیمرغ.', complaint_body)
@@ -184,7 +153,7 @@ terms_body = f'''<p class="muted">آخرین به‌روزرسانی: {UPDATED}<
 <li>در پرسش، اطلاعات شخصی یا محرمانه ننویسید. نسخه‌ی پوشانده‌ی پرسش‌ها ممکن است در فهرست عمومی سایت منتشر شود (<a href="/privacy/">حریم خصوصی</a>).</li></ul>
 <h2>۴. خرید «پر سیمرغ»</h2>
 <ul class="list-disc space-y-1 pr-6"><li><strong>چه می‌خرید:</strong> اعتبار پرسش؛ هر سؤالی که سیمرغ به آن پاسخ دهد ۱ پر مصرف می‌کند. اگر به‌خاطر خطای سامانه پاسخی ساخته نشود، پری کم نمی‌شود.</li>
-<li><strong>قیمت:</strong> قیمت بسته‌ها در صفحه‌ی <a href="/shop/">خرید پر سیمرغ</a> بدون مالیات نوشته شده و ۱۰٪ مالیات بر ارزش افزوده در پیش‌فاکتور اضافه می‌شود. مبلغ نهایی پیش از پرداخت در پیش‌فاکتور دیده می‌شود. تغییر قیمت‌ها در آینده روی پرهایی که خریده‌اید اثری ندارد.</li>
+<li><strong>قیمت:</strong> قیمت بسته‌ها در صفحه‌ی <a href="https://join.foroughshomar.ir/wallet/buy">خرید پر سیمرغ</a> بدون مالیات نوشته شده و ۱۰٪ مالیات بر ارزش افزوده در پیش‌فاکتور اضافه می‌شود. مبلغ نهایی پیش از پرداخت در پیش‌فاکتور دیده می‌شود. تغییر قیمت‌ها در آینده روی پرهایی که خریده‌اید اثری ندارد.</li>
 <li><strong>ثبت سفارش و پرداخت:</strong> با نام و ایمیل سفارش ثبت می‌کنید و شماره پیگیری می‌گیرید. پرداخت فقط از راه درگاه پرداخت بانکی (شاپرک) انجام می‌شود؛ <strong>درگاه هنوز فعال نیست</strong> و تا فعال شدن آن مبلغی گرفته نمی‌شود.</li>
 <li><strong>تحویل:</strong> خدمت دیجیتال است و ارسال فیزیکی ندارد؛ بلافاصله پس از پرداخت، پرها به موجودی ایمیل شما افزوده می‌شود. موجودی را با شماره پیگیری و ایمیل در صفحه‌ی خرید می‌بینید.</li>
 <li><strong>اعتبار:</strong> پرها تاریخ انقضا ندارند و به ایمیلی تعلق دارند که هنگام خرید نوشته‌اید؛ دسترسی به آن ایمیل با خودتان است.</li>
@@ -196,7 +165,7 @@ terms_body = f'''<p class="muted">آخرین به‌روزرسانی: {UPDATED}<
 <p>شکایت را از <a href="/complaints/">فرم ثبت شکایت</a> یا با ایمیل به <a href="mailto:{MAIL}">{MAIL}</a> بفرستید؛ شماره پیگیری می‌گیرید و تا ۴۸ ساعت پاسخ می‌دهیم. این شرایط تابع قوانین جمهوری اسلامی ایران است و اگر اختلاف با گفت‌وگو حل نشود، مراجع قانونی صالح رسیدگی می‌کنند.</p>
 <h2>۷. تغییر شرایط</h2>
 <p>اگر این شرایط تغییر کند، همین صفحه با تاریخ تازه به‌روز می‌شود. خریدهای انجام‌شده تابع شرایط زمان خرید هستند.</p>
-<p><a href="/refund/">قوانین خرید و بازگشت وجه</a> · <a href="/privacy/">حریم خصوصی</a> · <a href="/shop/">خرید پر سیمرغ</a> · <a href="/contact/">تماس</a></p>'''
+<p><a href="/refund/">قوانین خرید و بازگشت وجه</a> · <a href="/privacy/">حریم خصوصی</a> · <a href="https://join.foroughshomar.ir/wallet/buy">خرید پر سیمرغ</a> · <a href="/contact/">تماس</a></p>'''
 
 page('/terms/', 'شرایط استفاده | فروغ شمار سیمرغ', 'شرایط استفاده',
      'شرایط استفاده از سایت و خدمات فروغ شمار سیمرغ: محتوای آموزشی، رزرو مشاوره، پاسخ سیمرغ، خرید «پر سیمرغ»، پرداخت، تحویل و بازگشت وجه.', terms_body)
