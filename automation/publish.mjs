@@ -7,6 +7,9 @@ const KEY = process.env.XAI_API_KEY; if (!KEY) { console.error('XAI_API_KEY miss
 const topics = JSON.parse(fs.readFileSync(A('automation/topics.json'), 'utf8'));
 const usedF = A('automation/used.json');
 const used = fs.existsSync(usedF) ? JSON.parse(fs.readFileSync(usedF, 'utf8')) : [];
+// At most one article per Tehran calendar day, even if the schedule fires twice or is re-run manually.
+const tehranDay = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+if (!DRY && used.some(u => u.date && tehranDay(new Date(u.date)) === tehranDay(new Date()))) { console.log('An article was already published today (Asia/Tehran); skipping.'); process.exit(0); }
 const topic = topics.find(t => !used.some(u => u.topic === t));
 if (!topic) { console.log('No unused topics left.'); process.exit(0); }
 console.log('Topic:', topic);
