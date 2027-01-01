@@ -1,7 +1,27 @@
 {
- "updated": "2026-12-31T13:33:39.535Z",
- "count": 34,
+ "updated": "2027-01-01T14:09:34.203Z",
+ "count": 35,
  "articles": [
+  {
+   "slug": "estehlak-darayi-maliyat-amlakard",
+   "url": "https://foroughshomar.ir/articles/estehlak-darayi-maliyat-amlakard/",
+   "title": "استهلاک دارایی در مالیات عملکرد؛ هزینه‌ای که اگر جا بماند سود را بالا می‌برد",
+   "category": "عملکرد",
+   "date_fa": "۱۱-۱۰-۱۴۰۵",
+   "published_at": "2027-01-01T14:05:22.840Z",
+   "excerpt": "استهلاک دارایی در مالیات عملکرد اگر طبق جدول رسمی ثبت شود سود مشمول را کم می‌کند. مسیر ثبت و خطاهای رایج را اینجا بخوانید.",
+   "image": "/articles/estehlak-darayi-maliyat-amlakard.jpg",
+   "translations": {
+    "en": {
+     "title": "Asset Depreciation in Income Tax Inflates Profit If Missed",
+     "excerpt": "Asset depreciation in income tax reduces taxable profit if it is booked to the official schedule. Read how to record it, and the errors that get it disallowed.",
+     "category": "Income Tax",
+     "date": "1 January 2027",
+     "path": "/articles/estehlak-darayi-maliyat-amlakard/en/",
+     "url": "https://foroughshomar.ir/articles/estehlak-darayi-maliyat-amlakard/en/"
+    }
+   }
+  },
   {
    "slug": "maliyat-foroosh-khodro-sherkat",
    "url": "https://foroughshomar.ir/articles/maliyat-foroosh-khodro-sherkat/",
